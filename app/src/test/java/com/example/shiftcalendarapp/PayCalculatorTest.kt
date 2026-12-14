@@ -10,10 +10,10 @@ class PayCalculatorTest {
     @Test
     fun nonBreakCalc() {
         // 17:00〜21:30のShift
-        val shift = Shift(100, LocalDateTime.of(2026, 1, 1, 17, 0), LocalDateTime.of(2026, 1, 1, 21, 30), 0)
+        val shift = Shift(100, LocalDateTime.of(2026, 1, 1, 22, 0), LocalDateTime.of(2026, 1, 2, 2, 0), 0)
         // 時給1200円で計算する
         val payment =  PayCalculator()
         val result = payment.calc(shift, 1200)
-        assertEquals(5400, result)
+        assertEquals(6000, result)
     }
 }
