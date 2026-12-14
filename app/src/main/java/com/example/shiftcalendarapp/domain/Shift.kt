@@ -7,7 +7,9 @@ data class Shift(
     val id: Long,
     val start: LocalDateTime,
     val end: LocalDateTime,
-    val breakMinutes: Int
+    val breakMinutes: Int,
+    val hourlyWage: Int,
+    val premium: NightPremium = NightPremium()
 ) {
     init {
         require(start < end) {"終了は開始後にしてください"}
