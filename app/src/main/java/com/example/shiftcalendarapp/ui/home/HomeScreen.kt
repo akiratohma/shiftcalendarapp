@@ -11,20 +11,25 @@ import androidx.compose.foundation.layout.Column
 import java.time.LocalDateTime
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.ui.unit.dp
 import kotlin.collections.listOf
 
 
 @Composable
-fun HomeScreen(shifts: List<Shift>) {
+fun HomeScreen(shifts: List<Shift>, onAddClick: () -> Unit) {
     val calc = PayCalculator()
     val sum = shifts.sumOf {calc.calc(it)}
 
-    LazyColumn {
-        item{Text("合計：${sum}円")}
-        items(shifts, key = { it.id }) { shift ->
-            ShiftItem(shift)
+    Column {
+        LazyColumn {
+            item { Text("合計：${sum}円") }
+            items(shifts, key = { it.id }) { shift ->
+                ShiftItem(shift)
+            }
         }
+
+        //Button(onClick = onAddClick) { Text("追加") }
     }
 }
 
@@ -42,7 +47,7 @@ private fun ShiftItem(shift: Shift,) {
 @Preview(showBackground = true)
 @Composable
 private fun HomeScreenPreview() {
-    HomeScreen(sampleShifts())
+    HomeScreen(sampleShifts(), onAddClick = {})
 }
 
 fun sampleShifts(): List<Shift> = listOf(
