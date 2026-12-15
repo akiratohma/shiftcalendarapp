@@ -21,15 +21,15 @@ fun HomeScreen(shifts: List<Shift>, onAddClick: () -> Unit) {
     val calc = PayCalculator()
     val sum = shifts.sumOf {calc.calc(it)}
 
-    Column {
-        LazyColumn {
+    Column{
+        LazyColumn (modifier = Modifier.weight(1f)) {
             item { Text("合計：${sum}円") }
             items(shifts, key = { it.id }) { shift ->
                 ShiftItem(shift)
             }
         }
 
-        //Button(onClick = onAddClick) { Text("追加") }
+        Button(onClick = onAddClick) { Text("シフトを追加") }
     }
 }
 

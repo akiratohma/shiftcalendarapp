@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ShiftCalendarAppTheme {
                 val viewModel: ShiftViewModel = viewModel()
-                InputScreen { shift -> viewModel.addShift(shift) }
+                //InputScreen { shift -> viewModel.addShift(shift) }
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(modifier = Modifier.padding(innerPadding)) {
                         val navController = rememberNavController()
@@ -42,12 +42,7 @@ class MainActivity : ComponentActivity() {
                                     onAddClick = { navController.navigate("input") }
                                 )
                                 // 「シフトを追加」ボタンで navController.navigate("input") を呼ぶ
-                                Button(onClick = {
-                                    navController.navigate("input")
-                                }
-                                ) {
-                                    Text("シフトを追加")
-                                }
+
                             }
                             composable("input") {
                                 InputScreen { shift ->
