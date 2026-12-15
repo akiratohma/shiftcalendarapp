@@ -15,6 +15,7 @@ import com.example.shiftcalendarapp.ui.theme.ShiftCalendarAppTheme
 import androidx.compose.foundation.layout.Box
 import com.example.shiftcalendarapp.ui.home.HomeScreen
 import com.example.shiftcalendarapp.ui.home.sampleShifts
+import com.example.shiftcalendarapp.ui.input.InputScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,7 +25,8 @@ class MainActivity : ComponentActivity() {
             ShiftCalendarAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(modifier = Modifier.padding(innerPadding)) {
-                        HomeScreen(sampleShifts())
+                        //HomeScreen(sampleShifts())
+                        InputScreen { shift -> println(shift) }
                     }
                 }
             }
