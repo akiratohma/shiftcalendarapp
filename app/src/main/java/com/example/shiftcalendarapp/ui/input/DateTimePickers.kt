@@ -17,13 +17,12 @@ import java.time.ZoneOffset
 
 
 @Composable
-fun DateTimePickers() {
+fun DateTimePickers(Date :LocalDate?, onDateSelected :(LocalDate) -> Unit) {
     var showDialog by remember { mutableStateOf(false) }
-    var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
     val datePickerState = rememberDatePickerState()
 
     Button(onClick = { showDialog = true }) {
-        Text("シフトを追加")
+        Text("日付を選択")
     }
 
     if(showDialog) {
@@ -34,10 +33,10 @@ fun DateTimePickers() {
                     showDialog = false
                     val millis = datePickerState.selectedDateMillis
                     if( millis != null ) {
-                        selectedDate = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
+                        onDateSelected( Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate() )
                     }
                 }) {
-                    Text("$selectedDate で登録")
+                    Text("OK")
                 }
             },
 
@@ -45,5 +44,4 @@ fun DateTimePickers() {
             DatePicker(datePickerState)
         }
     }
-
 }
