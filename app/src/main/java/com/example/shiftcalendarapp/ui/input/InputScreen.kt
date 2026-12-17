@@ -22,6 +22,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
     var breakMinutes by remember { mutableStateOf("") }
 
     Column {
+        DateTimePickers()
         TextField(
             value = wage,
             onValueChange = { wage = it },
