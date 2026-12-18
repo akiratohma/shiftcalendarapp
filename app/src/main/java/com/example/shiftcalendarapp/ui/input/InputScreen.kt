@@ -14,17 +14,31 @@ import androidx.compose.ui.text.input.KeyboardType
 import java.time.LocalDateTime
 import com.example.shiftcalendarapp.domain.Shift
 import java.time.LocalDate
+import java.time.LocalTime
 
 @Composable
 fun InputScreen(onAdd: (Shift) -> Unit) {
     var wage by remember { mutableStateOf("") }
     var shiftDate by remember { mutableStateOf<LocalDate?>(null) }
-    var startTime by remember { mutableStateOf("") }
-    var endTime by remember { mutableStateOf("") }
+    var time by remember {mutableStateOf<LocalTime?>(null)}
+    var startTime by remember { mutableStateOf<LocalTime?>(null) }
+    var endTime by remember { mutableStateOf<LocalTime?>(null) }
     var breakMinutes by remember { mutableStateOf("") }
 
 
     Column {
+        DatePickers({shiftDate = it})
+
+        Text("日付: $shiftDate")
+
+        DialTimePicker({startTime = it}, "開始")
+
+        Text("開始時刻: $startTime")
+
+        DialTimePicker({endTime = it},"終了")
+
+        Text("終了時刻: $endTime")
+
         TextField(
             value = wage,
             onValueChange = { wage = it },
@@ -34,20 +48,6 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
         Text("入力中: $wage")
 
         TextField(
-            value = startTime,
-            onValueChange = { startTime = it },
-            label = { Text("開始時刻") }
-        )
-        Text("入力中: $startTime")
-
-        TextField(
-            value = endTime,
-            onValueChange = { endTime = it },
-            label = { Text("終了時刻") }
-        )
-        Text("入力中: $endTime")
-
-        TextField(
             value = breakMinutes,
             onValueChange = { breakMinutes = it },
             label = { Text("休憩時間") },
@@ -55,23 +55,27 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
         )
         Text("入力中: $breakMinutes")
 
-        DateTimePickers(shiftDate, {shiftDate = it})
-
         Button(onClick = {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
-            val wageInt = wage.toIntOrNull()
-            val breakInt = breakMinutes.toIntOrNull()
 
-            if (wageInt != null && breakInt != null) {
-                val shift = Shift(
-                    id = System.currentTimeMillis(),
-                    start = LocalDateTime.of(2026, 1, 1, 17, 0),
-                    end = LocalDateTime.of(2026, 1, 1, 23, 0),
-                    breakMinutes = breakInt,
-                    hourlyWage = wageInt
-                )
-                onAdd(shift)
-            }
+            val date = shiftDate ?: return@Button
+            val start = startTime ?: return@Button
+            val end = endTime ?: return@Button
+            val wageInt = wage.toIntOrNull() ?: return@Button
+            val breakInt = breakMinutes.toIntOrNull() ?: return@Button
+
+            val startDateTime = date.atTime(start)
+            val endDate = if( start >=  end ) date.plusDays(1) else date
+            val endDateTime = endDate.atTime(end)
+            val shift = Shift(
+                id = System.currentTimeMillis(),
+                start = startDateTime,
+                end = endDateTime,
+                breakMinutes = breakInt,
+                hourlyWage = wageInt
+            )
+            onAdd(shift)
+
         }) {
             Text("追加")
         }

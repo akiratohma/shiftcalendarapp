@@ -19,9 +19,10 @@ import java.time.LocalTime
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DialTimePicker(
-    onConfirm: (LocalTime) -> Unit,
-    initialTime: LocalTime = LocalTime.now(),
+    onConfirm :(LocalTime) -> Unit,
+    startOrEnd :String
 ) {
+    val initialTime: LocalTime = LocalTime.now()
     var showDial by remember { mutableStateOf(false) }
     val timePickerState = rememberTimePickerState(
         initialHour = initialTime.hour,
@@ -30,7 +31,8 @@ fun DialTimePicker(
     )
 
     Button(onClick = { showDial = true }) {
-        Text("時間を選択")
+         Text("$startOrEnd :時刻を入力") /*スペース開けたくない*/
+
     }
 
     if(showDial) {
@@ -42,7 +44,7 @@ fun DialTimePicker(
                     val selectedTime :LocalTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
                     onConfirm(selectedTime)
                 }) {
-                    Text("$timePickerState")
+                    Text("OK")
                 }
             },
             title = {Text("時間設定")},

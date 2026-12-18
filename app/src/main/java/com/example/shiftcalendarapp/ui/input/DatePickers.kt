@@ -17,9 +17,12 @@ import java.time.ZoneOffset
 
 
 @Composable
-fun DateTimePickers(date :LocalDate?, onConfirm :(LocalDate) -> Unit) {
+fun DatePickers(
+    onConfirm :(LocalDate) -> Unit
+) {
     var showDialog by remember { mutableStateOf(false) }
     val datePickerState = rememberDatePickerState()
+    val date : LocalDate
 
     Button(onClick = { showDialog = true }) {
         Text("日付を選択")
