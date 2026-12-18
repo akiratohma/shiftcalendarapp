@@ -17,7 +17,7 @@ import java.time.ZoneOffset
 
 
 @Composable
-fun DateTimePickers(Date :LocalDate?, onDateSelected :(LocalDate) -> Unit) {
+fun DateTimePickers(date :LocalDate?, onConfirm :(LocalDate) -> Unit) {
     var showDialog by remember { mutableStateOf(false) }
     val datePickerState = rememberDatePickerState()
 
@@ -33,7 +33,7 @@ fun DateTimePickers(Date :LocalDate?, onDateSelected :(LocalDate) -> Unit) {
                     showDialog = false
                     val millis = datePickerState.selectedDateMillis
                     if( millis != null ) {
-                        onDateSelected( Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate() )
+                        onConfirm( Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate() )
                     }
                 }) {
                     Text("OK")
