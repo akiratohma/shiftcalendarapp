@@ -11,7 +11,6 @@ import androidx.compose.material3.Text
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.ui.text.input.KeyboardType
-import java.time.LocalDateTime
 import com.example.shiftcalendarapp.domain.Shift
 import java.time.LocalDate
 import java.time.LocalTime
@@ -20,7 +19,6 @@ import java.time.LocalTime
 fun InputScreen(onAdd: (Shift) -> Unit) {
     var wage by remember { mutableStateOf("") }
     var shiftDate by remember { mutableStateOf<LocalDate?>(null) }
-    var time by remember {mutableStateOf<LocalTime?>(null)}
     var startTime by remember { mutableStateOf<LocalTime?>(null) }
     var endTime by remember { mutableStateOf<LocalTime?>(null) }
     var breakMinutes by remember { mutableStateOf("") }
@@ -29,15 +27,15 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
     Column {
         DatePickers({shiftDate = it})
 
-        Text("日付: $shiftDate")
+        Text("日付: ${shiftDate?:"未選択"}")
 
         DialTimePicker({startTime = it}, "開始")
 
-        Text("開始時刻: $startTime")
+        Text("開始時刻: ${startTime?:"未選択"}")
 
         DialTimePicker({endTime = it},"終了")
 
-        Text("終了時刻: $endTime")
+        Text("終了時刻: ${endTime?:"未選択"}")
 
         TextField(
             value = wage,
@@ -45,7 +43,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             label = { Text("時給") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
-        Text("入力中: $wage")
+        Text("時給: $wage")
 
         TextField(
             value = breakMinutes,
@@ -53,7 +51,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             label = { Text("休憩時間") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
-        Text("入力中: $breakMinutes")
+        Text("休憩時間: $breakMinutes")
 
         Button(onClick = {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
