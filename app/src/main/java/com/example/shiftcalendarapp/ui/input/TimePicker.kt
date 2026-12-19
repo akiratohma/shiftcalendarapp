@@ -21,11 +21,11 @@ import java.time.LocalTime
 @Composable
 fun TimePickers(
     onConfirm :(LocalTime) -> Unit,
-    startOrEnd :String
+    label :String
 ) {
     val initialTime: LocalTime = LocalTime.now()
     var showDialog by remember { mutableStateOf<Boolean>(false) }
-    var isDialModel by remember { mutableStateOf<Boolean>(true) }
+    var isDialMode by remember { mutableStateOf<Boolean>(true) }
     val timePickerState = rememberTimePickerState(
         initialHour = initialTime.hour,
         initialMinute = initialTime.minute,
@@ -33,7 +33,7 @@ fun TimePickers(
     )
 
     Button(onClick = { showDialog = true }) {
-         Text("$startOrEnd :時刻を入力") /*スペース開けたくない*/
+         Text("${label}時刻を入力")
 
     }
 
@@ -49,22 +49,19 @@ fun TimePickers(
                     Text("OK")
                 }
             },
-            title = {Text("時間設定")},
+            title = {Text("${label}時間設定")},
             dismissButton = {
                 TextButton(onClick = { showDialog = false }) {
                     Text("取り消し")
                 }
             }
             ) {
-            if(isDialModel) {
-                Button(onClick = {isDialModel = !isDialModel}) {
-                    Text("入力に")
-                }
+            Button(onClick = {isDialMode = !isDialMode}) {
+                Text(if(isDialMode) "数字で入力" else "ダイアルで入力")
+            }
+            if(isDialMode) {
                 TimePicker(timePickerState)
             } else {
-                    Button(onClick = {isDialModel = !isDialModel}) {
-                        Text("ダイアルに")
-                    }
                 TimeInput(timePickerState)
             }
         }
