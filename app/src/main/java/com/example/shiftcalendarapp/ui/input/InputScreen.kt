@@ -30,10 +30,12 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
         Text("日付: ${shiftDate?:"未選択"}")
 
         DialTimePicker({startTime = it}, "開始")
+        //TimeInput({startTime = it}, "開始")
 
         Text("開始時刻: ${startTime?:"未選択"}")
 
         DialTimePicker({endTime = it},"終了")
+        //TimeInput({endTime = it}, "終了")
 
         Text("終了時刻: ${endTime?:"未選択"}")
 
