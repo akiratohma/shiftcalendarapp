@@ -43,7 +43,6 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             label = { Text("時給") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
-        Text("時給: $wage")
 
         TextField(
             value = breakMinutes,
@@ -51,7 +50,6 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             label = { Text("休憩時間") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
-        Text("休憩時間: $breakMinutes")
 
         Button(onClick = {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
