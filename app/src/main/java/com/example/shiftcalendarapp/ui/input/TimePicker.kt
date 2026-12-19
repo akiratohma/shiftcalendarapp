@@ -24,8 +24,8 @@ fun TimePickers(
     startOrEnd :String
 ) {
     val initialTime: LocalTime = LocalTime.now()
-    var showDialog by remember { mutableStateOf(false) }
-    var flag : Boolean = true
+    var showDialog by remember { mutableStateOf<Boolean>(false) }
+    var isDialModel by remember { mutableStateOf<Boolean>(true) }
     val timePickerState = rememberTimePickerState(
         initialHour = initialTime.hour,
         initialMinute = initialTime.minute,
@@ -56,12 +56,15 @@ fun TimePickers(
                 }
             }
             ) {
-            Button(onClick = {flag = !flag}){
-                Text("切り替え")
-            }
-            if(flag) {
+            if(isDialModel) {
+                Button(onClick = {isDialModel = !isDialModel}) {
+                    Text("入力に")
+                }
                 TimePicker(timePickerState)
             } else {
+                    Button(onClick = {isDialModel = !isDialModel}) {
+                        Text("ダイアルに")
+                    }
                 TimeInput(timePickerState)
             }
         }
