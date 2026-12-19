@@ -42,6 +42,11 @@ fun DatePickers(
                     Text("OK")
                 }
             },
+            dismissButton = {
+                TextButton(onClick = { showDialog = false }) {
+                    Text("取り消し")
+                }
+            }
 
         ) {
             DatePicker(datePickerState)
