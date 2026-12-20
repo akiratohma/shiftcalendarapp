@@ -1,5 +1,6 @@
 package com.example.shiftcalendarapp.ui.input
 
+import android.view.Surface
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.shiftcalendarapp.domain.Shift
 import java.time.LocalDate
@@ -54,21 +56,23 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
         )
 
         errorState?.let {
-            Text(
-                text = "${errorState}",
-                color = MaterialTheme.colorScheme.error
-            )
+            Surface(
+                color = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer
+            ) {
+                Text(text = it)
+            }
         }
 
 
         Button(onClick = {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
 
-            val date = shiftDate ?: return@Button
-            val start = startTime ?: return@Button
-            val end = endTime ?: return@Button
-            val wageInt = wage.toIntOrNull() ?: return@Button
-            val breakInt = breakMinutes.toIntOrNull() ?: return@Button
+            val date = shiftDate ?: run{return@Button}
+            val start = startTime ?: run{return@Button}
+            val end = endTime ?: run{return@Button}
+            val wageInt = wage.toIntOrNull() ?: run{return@Button}
+            val breakInt = breakMinutes.toIntOrNull() ?: run{return@Button}
 
             val startDateTime = date.atTime(start)
             val endDate = if( start >=  end ) date.plusDays(1) else date
