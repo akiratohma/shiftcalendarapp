@@ -22,6 +22,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
     var startTime by remember { mutableStateOf<LocalTime?>(null) }
     var endTime by remember { mutableStateOf<LocalTime?>(null) }
     var breakMinutes by remember { mutableStateOf("") }
+    var errorState by remember {mutableStateOf<String?>("Test")}
 
 
     Column {
@@ -73,7 +74,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             onAdd(shift)
 
         }) {
-            Text("追加")
+            Text(if(errorState != null)"追加" else "$errorState")
         }
     }
 }
