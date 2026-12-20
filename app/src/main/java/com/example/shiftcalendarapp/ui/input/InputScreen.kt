@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.material3.Text
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.shiftcalendarapp.domain.Shift
 import java.time.LocalDate
@@ -52,6 +53,14 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
 
+        errorState?.let {
+            Text(
+                text = "${errorState}",
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+
+
         Button(onClick = {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
 
@@ -74,7 +83,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             onAdd(shift)
 
         }) {
-            Text(if(errorState != null)"追加" else "$errorState")
+            Text("追加")
         }
     }
 }
