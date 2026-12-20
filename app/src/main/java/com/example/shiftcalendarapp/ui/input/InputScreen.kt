@@ -1,6 +1,5 @@
 package com.example.shiftcalendarapp.ui.input
 
-import android.view.Surface
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -92,14 +91,20 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             val startDateTime = date.atTime(start)
             val endDate = if( start >=  end ) date.plusDays(1) else date
             val endDateTime = endDate.atTime(end)
-            val shift = Shift(
-                id = System.currentTimeMillis(),
-                start = startDateTime,
-                end = endDateTime,
-                breakMinutes = breakInt,
-                hourlyWage = wageInt
-            )
-            onAdd(shift)
+            try {
+                val shift = Shift(
+                    id = System.currentTimeMillis(),
+                    start = startDateTime,
+                    end = endDateTime,
+                    breakMinutes = breakInt,
+                    hourlyWage = wageInt
+                )
+                onAdd(shift)
+
+            } catch(e: IllegalArgumentException) {
+                errorState = e.message
+                return@Button
+            }
 
         }) {
             Text("追加")
