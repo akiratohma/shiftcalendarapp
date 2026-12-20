@@ -25,7 +25,7 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
     var startTime by remember { mutableStateOf<LocalTime?>(null) }
     var endTime by remember { mutableStateOf<LocalTime?>(null) }
     var breakMinutes by remember { mutableStateOf("") }
-    var errorState by remember {mutableStateOf<String?>("Test")}
+    var errorState by remember {mutableStateOf<String?>(null)}
 
 
     Column {
@@ -68,11 +68,26 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
         Button(onClick = {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
 
-            val date = shiftDate ?: run{return@Button}
-            val start = startTime ?: run{return@Button}
-            val end = endTime ?: run{return@Button}
-            val wageInt = wage.toIntOrNull() ?: run{return@Button}
-            val breakInt = breakMinutes.toIntOrNull() ?: run{return@Button}
+            val date = shiftDate ?: run{
+                errorState = "日付が入力されてません"
+                return@Button
+            }
+            val start = startTime ?: run{
+                errorState = "開始時刻入力されてません"
+                return@Button
+            }
+            val end = endTime ?: run{
+                errorState = "終了時刻入力されてません"
+                return@Button
+            }
+            val wageInt = wage.toIntOrNull() ?: run{
+                errorState = "時給入力されてません"
+                return@Button
+            }
+            val breakInt = breakMinutes.toIntOrNull() ?: run{
+                errorState = "休憩時間入力されてません"
+                return@Button
+            }
 
             val startDateTime = date.atTime(start)
             val endDate = if( start >=  end ) date.plusDays(1) else date
