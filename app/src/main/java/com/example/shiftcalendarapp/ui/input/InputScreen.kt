@@ -68,23 +68,23 @@ fun InputScreen(onAdd: (Shift) -> Unit) {
             // 入力値を数値に変換して Shift を作り、onAdd(shift) を呼ぶ
 
             val date = shiftDate ?: run{
-                errorState = "日付が入力されてません"
+                errorState = "日付が入力されていません"
                 return@Button
             }
             val start = startTime ?: run{
-                errorState = "開始時刻入力されてません"
+                errorState = "開始時刻入力されていません"
                 return@Button
             }
             val end = endTime ?: run{
-                errorState = "終了時刻入力されてません"
+                errorState = "終了時刻入力されていません"
                 return@Button
             }
             val wageInt = wage.toIntOrNull() ?: run{
-                errorState = "時給入力されてません"
+                errorState = "時給入力されていません"
                 return@Button
             }
             val breakInt = breakMinutes.toIntOrNull() ?: run{
-                errorState = "休憩時間入力されてません"
+                errorState = "休憩時間入力されていません"
                 return@Button
             }
 

@@ -17,6 +17,7 @@ data class Shift(
         val length: Duration = Duration.between(start, end)
         val minutes: Long = length.toMinutes()
         require(minutes > breakMinutes) {"休憩時間が労働時間以上です"}
+        require(hourlyWage > 0) {"時給は一円以上にしてください"}
 
     }
 }
