@@ -22,4 +22,20 @@ class PayCalculatorTest {
         val result = payment.calc(shift)
         assertEquals(6600, result)
     }
+
+    @Test
+    fun midNightCalc() {
+        // 22:00~2:00のShift
+        val shift = Shift(
+            100,
+            LocalDateTime.of(2026, 1, 1, 22, 0),
+            LocalDateTime.of(2026, 1, 2, 2, 0),
+            0,
+            hourlyWage = 1200
+        )
+
+        val payment =  PayCalculator()
+        val result = payment.calc(shift)
+        assertEquals(6000, result)
+    }
 }
